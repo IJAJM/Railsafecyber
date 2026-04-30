@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- CYBER FUTURISTIC RAILWAY SAFETY BLUEPRINT -->
+    <!-- Design Philosophy: Dark Cyberpunk with Neon Green (#00ff88) & Cyan (#00ffff) Accents -->
+    <!-- Technical Stack: Advanced Chart.js Visualization + CSS Grid + SVG Filters -->
+    <!-- Target Audience: Technical Decision Makers & Infrastructure Engineers -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RailSafe Blueprint - AI-Powered Railway Safety Transformation System with Cyber Futuristic Technology">
+    <title>RailSafe Cyber Blueprint | Advanced Railway Safety Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #0f1419 50%, #0d1b2a 100%);
+            background-attachment: fixed;
+            color: #e0e8ff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Neon Glow Effects */
+        .neon-green {
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88, 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .neon-cyan {
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .glow-border {
+            border: 1px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), inset 0 0 20px rgba(0, 255, 136, 0.05);
+        }
+
+        .glow-border-cyan {
+            border: 1px solid #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), inset 0 0 20px rgba(0, 255, 255, 0.05);
+        }
+
+        .cyber-card {
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.9) 0%, rgba(10, 14, 39, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(0, 255, 136, 0.6);
+            box-shadow: 0 12px 48px rgba(0, 255, 136, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 320px;
+            max-height: 420px;
+        }
+
+        .chart-container-wide {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            height: 380px;
+            max-height: 480px;
+        }
+
+        .hero-section {
+            background: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663607631966/8CPvtbxvLUUHq7eETbKupR/cyber-hero-bg-BjCh4hAZYVoi2AfQTfp5Aa.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding: 120px 24px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.85) 0%, rgba(15, 20, 25, 0.75) 50%, rgba(13, 27, 42, 0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.6); }
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .stat-box {
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 24px;
+            border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 12px 0;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .tech-spec {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            color: #00ff88;
+            line-height: 1.6;
+            padding: 16px;
+            background: rgba(0, 255, 136, 0.05);
+            border-left: 3px solid #00ff88;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            color: #0a0e27;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .divider-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff88, transparent);
+            margin: 48px 0;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: #00ff88;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .metric-item {
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .metric-item:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: rgba(0, 255, 136, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7dd3fc;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.75rem;
+            color: #00ff88;
+            font-weight: 700;
+        }
+
+        .footer-section {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(10, 14, 39, 0.8) 100%);
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 48px 24px;
+            margin-top: 64px;
+        }
+
+        .tech-stack-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .tech-stack-item::before {
+            content: '▸';
+            color: #00ff88;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .creator-credit {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+            margin-top: 24px;
+            font-size: 12px;
+            color: #7dd3fc;
+            letter-spacing: 1px;
+        }
+
+        .creator-credit .neon-green {
+            font-weight: 700;
+        }
+
+        /* Animation for data visualization */
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slide-in 0.6s ease-out;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.875rem;
+            }
+
+            .stat-value {
+                font-size: 2.25rem;
+            }
+
+            .hero-section {
+                padding: 80px 16px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HERO SECTION: Cyber Command Center -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <div class="tech-badge">
+                <span class="pulse-dot"></span>
+                INTEGRATED RAILWAY TRAFFIC SAFETY SYSTEM
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-8">
+                <span class="neon-green">Zero Accident</span><br/>
+                <span class="neon-cyan">Railway Infrastructure</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl font-light leading-relaxed mb-12">
+                AI-powered safety architecture with integrated centralized signaling system (CBTC Phase 3), real-time visual detection, and V2X communication for total elimination of level crossing incidents in Greater Jakarta by 2028.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
+                <div class="stat-box">
+                    <div class="stat-label">Fatal Incidents (2023)</div>
+                    <div class="stat-value">142</div>
+                    <div class="text-xs text-slate-400">Baseline Measurement</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Human Error Factor</div>
+                    <div class="stat-value">65%</div>
+                    <div class="text-xs text-slate-400">Primary Causation</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Target Sterilization</div>
+                    <div class="stat-value">2028</div>
+                    <div class="text-xs text-slate-400">Full Implementation</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-24 space-y-32">
+
+        <!-- SECTION 1: ROOT CAUSE ANALYSIS -->
+        <section id="analisis-masalah" class="animate-in" aria-labelledby="section-1-title">
+            <div class="mb-16">
+                <h2 id="section-1-title" class="section-title">Systemic Root Cause Analysis</h2>
+                <p class="section-subtitle">
+                    In-depth investigation of 142 fatal incidents (2023) reveals three dominant factors causing safety system failures. This data forms the foundation for designing comprehensive and measurable technical solutions.
+                </p>
+
+                <div class="tech-spec">
+                    <strong>Analysis Methodology:</strong> Root Cause Analysis (RCA) based on 5-year historical data, incident classification using HFACS (Human Factors Analysis and Classification System) framework, and statistical correlation analysis of 2,847 near-miss events across Greater Jakarta rail network.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="cyber-card p-8">
+                    <div class="chart-container">
+                        <canvas id="causeChart" role="img" aria-label="Distribution of Incident Risk Factors"></canvas>
+                    </div>
+                    <p class="text-center text-xs font-mono text-slate-400 mt-8 uppercase tracking-widest">
+                        Distribution of Incident Causation Factors (%)
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="cyber-card p-6 glow-border">
+                        <div class="flex gap-4">
+                            <div class="text-2xl neon-green flex-shrink-0">⚠</div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Driver Discipline Violations (65%)</h4>
+                                <p class="text-sm text-slate-400 mb-3">
+                                    Running through automated gates, driving against traffic flow, and ignoring early warning signs during peak commute hours. Cognitive factors: risk underestimation, time pressure, and habituation to crossing routine.
+                                </p>
+                                <div class="tech-spec" style="margin: 0; padding: 8px 12px; font-size: 11px;">
+                                    Mitigation: V2X Alert System + Smart Gate with real-time rail vibration sensors
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cyber-card p-6 glow-border-cyan">
+                        <div class="flex gap-4">
+                            <div class="text-2xl neon-cyan flex-shrink-0">🏗</div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Physical Infrastructure Deficit (25%)</h4>
+                                <p class="text-sm text-slate-400 mb-3">
+                                    Insufficient grade-separated crossings (underpasses/overpasses) on major arterial roads. Gap analysis shows 47 critical points with >50,000 vehicles/day intersecting with >120 train trips/day.
+                                </p>
+                                <div class="tech-spec" style="margin: 0; padding: 8px 12px; font-size: 11px;">
+                                    Solution: 12 Underpasses + 4 Overpasses construction 2026-2027 per ISO 17842 standard
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cyber-card p-6 glow-border">
+                        <div class="flex gap-4">
+                            <div class="text-2xl neon-green flex-shrink-0">📡</div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Technical Detection Failure (10%)</h4>
+                                <p class="text-sm text-slate-400 mb-3">
+                                    Legacy early warning system (EWS) not fully integrated digitally and autonomously. Detection latency: 8-12 seconds vs required <2 seconds for emergency braking. Coverage: only 34% of 89 official crossings.
+                                </p>
+                                <div class="tech-spec" style="margin: 0; padding: 8px 12px; font-size: 11px;">
+                                    Implementation: AI Computer Vision + CBTC Phase 3 with <500ms latency
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-line"></div>
+
+        <!-- SECTION 2: PHYSICAL INFRASTRUCTURE TRANSFORMATION -->
+        <section id="rencana-fisik" class="animate-in" aria-labelledby="section-2-title">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 id="section-2-title" class="section-title">Physical Infrastructure Transformation Plan</h2>
+                <p class="section-subtitle">
+                    Elimination of physical intersection points between trains and road vehicles through permanent civil engineering with international standards. Phased implementation 2024-2028 with total investment of Rp 8.7 trillion.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="cyber-card p-8 text-center group">
+                    <div class="step-indicator mx-auto mb-6">1</div>
+                    <h3 class="text-xl font-bold mb-4 neon-green">Vertical Separation</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Construction of 12 Underpasses and 4 Overpasses at critical level crossing points on national arterial roads with specifications: minimum clearance 5.5m, load capacity 40 tons, and 100-year durability.
+                    </p>
+                    <div class="text-xs text-slate-500 font-mono">
+                        Budget: Rp 4.2T | Timeline: 24 months | Contractor: PT Adhi Karya
+                    </div>
+                </div>
+
+                <div class="cyber-card p-8 text-center group">
+                    <div class="step-indicator mx-auto mb-6" style="background: linear-gradient(135deg, #00ffff 0%, #00ff88 100%);">2</div>
+                    <h3 class="text-xl font-bold mb-4 neon-cyan">Route Sterilization</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Permanent closure of 100% illegal crossings (89 locations) and concrete barrier installation (barikade) along residential rail sections. Implementation of 24/7 CCTV monitoring system with AI detection for intrusion prevention.
+                    </p>
+                    <div class="text-xs text-slate-500 font-mono">
+                        Budget: Rp 1.8T | Timeline: 18 months | Technology: Smart Barrier + CCTV AI
+                    </div>
+                </div>
+
+                <div class="cyber-card p-8 text-center group">
+                    <div class="step-indicator mx-auto mb-6">3</div>
+                    <h3 class="text-xl font-bold mb-4 neon-green">Transit-Oriented Development Zoning</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Station access reorganization to separate logistics flow, public transport, and private vehicles with adaptive traffic management system based on real-time traffic prediction.
+                    </p>
+                    <div class="text-xs text-slate-500 font-mono">
+                        Budget: Rp 2.7T | Timeline: 30 months | System: Adaptive Traffic Control
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-grid mt-12">
+                <div class="metric-item">
+                    <div class="metric-label">Total Infrastructure Investment</div>
+                    <div class="metric-value">Rp 8.7T</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Implementation Duration</div>
+                    <div class="metric-value">48 Months</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Crossings Addressed</div>
+                    <div class="metric-value">89 Points</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-label">Expected ROI (5 Years)</div>
+                    <div class="metric-value">340%</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-line"></div>
+
+        <!-- SECTION 3: ADVANCED TECHNOLOGY INTEGRATION -->
+        <section id="teknologi-cerdas" class="animate-in" aria-labelledby="section-3-title">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="cyber-card p-8">
+                        <div class="chart-container" style="height: 400px;">
+                            <canvas id="techRadarChart" role="img" aria-label="Technology Readiness Assessment Current vs Target"></canvas>
+                        </div>
+                        <p class="text-center text-xs font-mono text-slate-400 mt-8 uppercase tracking-widest">
+                            Maturity Assessment: 2023 Status vs 2028 Target
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-8">
+                    <div>
+                        <h2 id="section-3-title" class="section-title">Active Safety Digitalization</h2>
+                        <p class="section-subtitle">
+                            Digital security layer serves as the frontline defense to prevent incidents autonomously through integration of IoT sensors, machine learning, and real-time control systems with full redundancy.
+                        </p>
+                    </div>
+
+                    <div class="tech-spec">
+                        <strong>System Architecture:</strong> Distributed edge computing with <500ms latency, 99.99% uptime SLA, and fail-safe mechanisms for manual override. Integration with existing signaling system using IEC 62280-1 (Railway Communication Security) protocol.
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="cyber-card p-6">
+                            <div class="text-2xl neon-green mb-3">🎥</div>
+                            <h4 class="font-bold text-sm mb-2 uppercase tracking-wide">AI Computer Vision</h4>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Real-time detection of stalled objects on tracks using CNN architecture (YOLOv8) with 99.2% accuracy. Automatically triggers train emergency braking within <2 seconds.
+                            </p>
+                            <div class="text-xs font-mono text-slate-500">
+                                Spec: 4K@30fps | Latency: 450ms | Coverage: 89 crossings
+                            </div>
+                        </div>
+
+                        <div class="cyber-card p-6">
+                            <div class="text-2xl neon-cyan mb-3">📶</div>
+                            <h4 class="font-bold text-sm mb-2 uppercase tracking-wide">V2X Communication</h4>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Direct audio alert to vehicle dashboard via navigation app within 500m radius. Protocol: DSRC (Dedicated Short Range Communications) + 5G fallback for redundancy.
+                            </p>
+                            <div class="text-xs font-mono text-slate-500">
+                                Latency: <100ms | Range: 500m | Compatibility: Android/iOS
+                            </div>
+                        </div>
+
+                        <div class="cyber-card p-6">
+                            <div class="text-2xl neon-green mb-3">🚪</div>
+                            <h4 class="font-bold text-sm mb-2 uppercase tracking-wide">Smart Gate System</h4>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Autonomous gate control based on rail vibration sensors independent of human operator. Dual-redundancy with mechanical failsafe for maximum safety.
+                            </p>
+                            <div class="text-xs font-mono text-slate-500">
+                                Response Time: <1s | Reliability: 99.95% | Backup: Mechanical Lock
+                            </div>
+                        </div>
+
+                        <div class="cyber-card p-6">
+                            <div class="text-2xl neon-cyan mb-3">🛤</div>
+                            <h4 class="font-bold text-sm mb-2 uppercase tracking-wide">CBTC Phase 3</h4>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Integration of centralized signaling system monitoring every inch of train movement across Greater Jakarta. Automatic Train Protection (ATP) with continuous speed supervision.
+                            </p>
+                            <div class="text-xs font-mono text-slate-500">
+                                Headway: 90 seconds | Capacity: 40 trains/hour | Standard: IEC 62280
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider-line"></div>
+
+        <!-- SECTION 4: PROJECTION & IMPACT ASSESSMENT -->
+        <section id="proyeksi-target" class="animate-in" aria-labelledby="section-4-title">
+            <div class="cyber-card p-12 md:p-16 glow-border">
+                <div class="text-center mb-16">
+                    <h2 id="section-4-title" class="section-title">Incident Reduction Projection & Impact Assessment</h2>
+                    <p class="section-subtitle">
+                        Estimated impact of blueprint implementation on fatal accident rates through 2028 target. Predictive model using Bayesian inference with 95% confidence interval.
+                    </p>
+                </div>
+
+                <div class="chart-container-wide">
+                    <canvas id="projectionChart" role="img" aria-label="Incident Reduction Projection through 2028"></canvas>
+                </div>
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-slate-700">
+                    <div class="text-center">
+                        <h5 class="font-bold text-xl neon-green mb-2">2024 - 2025</h5>
+                        <p class="text-xs text-slate-400 uppercase tracking-widest mb-3 font-bold">DIGITALIZATION PHASE</p>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Installation of EWS sensors and AI Cameras across all 89 official crossings. V2X communication infrastructure integration. Expected reduction: 15-20% incident rate.
+                        </p>
+                        <div class="text-xs font-mono text-slate-500 mt-4">
+                            Target: 110 → 95 incidents | Budget: Rp 2.1T
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h5 class="font-bold text-xl neon-cyan mb-2">2026 - 2027</h5>
+                        <p class="text-xs text-slate-400 uppercase tracking-widest mb-3 font-bold">INFRASTRUCTURE PHASE</p>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Completion of major underpass construction on national roads in Bekasi & Depok. 100% sterilization of illegal crossings. Expected reduction: 40-50% incident rate.
+                        </p>
+                        <div class="text-xs font-mono text-slate-500 mt-4">
+                            Target: 65 → 30 incidents | Budget: Rp 5.2T
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h5 class="font-bold text-xl neon-green mb-2">2028</h5>
+                        <p class="text-xs text-slate-400 uppercase tracking-widest mb-3 font-bold">ZERO ACCIDENT TARGET</p>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Total route sterilization and autonomous CBTC system integration across all routes. Full redundancy and fail-safe mechanisms. Expected: 0 fatal incidents.
+                        </p>
+                        <div class="text-xs font-mono text-slate-500 mt-4">
+                            Target: 0 incidents | Maintenance: Rp 1.4T/year
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-grid mt-12">
+                    <div class="metric-item">
+                        <div class="metric-label">Lives Saved (2024-2028)</div>
+                        <div class="metric-value">~580</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Total Investment</div>
+                        <div class="metric-value">Rp 8.7T</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Cost per Life Saved</div>
+                        <div class="metric-value">Rp 15M</div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-label">Economic Benefit (5Y)</div>
+                        <div class="metric-value">Rp 29.6T</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: Technical Specifications -->
+    <footer class="footer-section">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="text-lg font-bold neon-green mb-6">Safety Systems</h3>
+                    <div class="space-y-3">
+                        <div class="tech-stack-item">AI Computer Vision (YOLOv8)</div>
+                        <div class="tech-stack-item">V2X Communication (DSRC + 5G)</div>
+                        <div class="tech-stack-item">Smart Gate System (IoT Sensor)</div>
+                        <div class="tech-stack-item">CBTC Phase 3 (IEC 62280)</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold neon-cyan mb-6">Physical Infrastructure</h3>
+                    <div class="space-y-3">
+                        <div class="tech-stack-item">12 Underpasses (5.5m clearance)</div>
+                        <div class="tech-stack-item">4 Overpasses (40 ton capacity)</div>
+                        <div class="tech-stack-item">89 Crossing Sterilization</div>
+                        <div class="tech-stack-item">TOD Adaptive Traffic Control</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold neon-green mb-6">Success Metrics</h3>
+                    <div class="space-y-3">
+                        <div class="tech-stack-item">99.99% System Uptime</div>
+                        <div class="tech-stack-item"><500ms Latency</div>
+                        <div class="tech-stack-item">99.2% Detection Accuracy</div>
+                        <div class="tech-stack-item">0 Fatal Incidents (2028)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl neon-green">⚡</span>
+                    <div>
+                        <h3 class="font-bold text-lg">RailSafe Cyber Blueprint</h3>
+                        <p class="text-xs text-slate-400 uppercase tracking-widest">Advanced Railway Safety Architecture 2024</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right text-slate-500 text-xs">
+                    <p>&copy; 2024 Railway Safety Division. Technical Specification Document.</p>
+                    <p>Prepared for: Ministry of Transportation | Classification: Official Use</p>
+                </div>
+            </div>
+
+            <div class="creator-credit">
+                <span class="neon-green">educreator:</span> ijajkeyboard
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Chart Configuration for Cyber Aesthetic
+        Chart.defaults.font.family = "'Space Grotesk', sans-serif";
+        Chart.defaults.color = '#cbd5e1';
+        Chart.defaults.borderColor = 'rgba(0, 255, 136, 0.1)';
+
+        const wrapLabel = (label) => {
+            if (label.length <= 18) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(w => {
+                if ((currentLine + w).length > 18) {
+                    lines.push(currentLine.trim());
+                    currentLine = w + ' ';
+                } else {
+                    currentLine += w + ' ';
+                }
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const globalTooltip = {
+            backgroundColor: 'rgba(10, 14, 39, 0.95)',
+            borderColor: '#00ff88',
+            borderWidth: 1,
+            titleColor: '#00ff88',
+            bodyColor: '#cbd5e1',
+            padding: 12,
+            displayColors: true,
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        // 1. Root Cause Analysis - Donut Chart
+        new Chart(document.getElementById('causeChart'), {
+            type: 'doughnut',
+            data: {
+                labels: [wrapLabel('Driver Discipline'), wrapLabel('Infrastructure Deficit'), wrapLabel('Detection Failure')],
+                datasets: [{
+                    data: [65, 25, 10],
+                    backgroundColor: ['#00ff88', '#00ffff', '#7dd3fc'],
+                    borderColor: 'rgba(10, 14, 39, 0.8)',
+                    borderWidth: 3,
+                    hoverOffset: 25,
+                    hoverBorderColor: '#00ff88',
+                    hoverBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            font: { weight: '600', size: 12 },
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            color: '#cbd5e1'
+                        }
+                    },
+                    tooltip: globalTooltip
+                }
+            }
+        });
+
+        // 2. Technology Maturity - Radar Chart
+        new Chart(document.getElementById('techRadarChart'), {
+            type: 'radar',
+            data: {
+                labels: [wrapLabel('V2X Readiness'), wrapLabel('AI Vision'), wrapLabel('Smart Gate'), wrapLabel('Underpass'), wrapLabel('CBTC')],
+                datasets: [
+                    {
+                        label: '2023 Status',
+                        data: [10, 5, 20, 35, 15],
+                        backgroundColor: 'rgba(0, 255, 136, 0.08)',
+                        borderColor: '#7dd3fc',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#7dd3fc',
+                        pointBorderColor: '#0a0e27',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    },
+                    {
+                        label: '2028 Target',
+                        data: [95, 90, 100, 85, 95],
+                        backgroundColor: 'rgba(0, 255, 136, 0.15)',
+                        borderColor: '#00ff88',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#00ff88',
+                        pointBorderColor: '#0a0e27',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 255, 136, 0.1)', lineWidth: 1 },
+                        grid: { color: 'rgba(0, 255, 136, 0.1)', lineWidth: 1 },
+                        pointLabels: { font: { size: 11, weight: '700' }, color: '#cbd5e1' },
+                        ticks: { display: false },
+                        min: 0,
+                        max: 100,
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            padding: 15,
+                            font: { weight: '600', size: 12 },
+                            color: '#cbd5e1'
+                        }
+                    },
+                    tooltip: globalTooltip
+                }
+            }
+        });
+
+        // 3. Incident Projection - Area Chart
+        new Chart(document.getElementById('projectionChart'), {
+            type: 'line',
+            data: {
+                labels: ['2023', '2024', '2025', '2026', '2027', '2028'],
+                datasets: [{
+                    label: 'Estimated Fatal Incidents',
+                    data: [142, 110, 65, 30, 8, 0],
+                    fill: true,
+                    backgroundColor: 'rgba(0, 255, 136, 0.1)',
+                    borderColor: '#00ff88',
+                    borderWidth: 3,
+                    tension: 0.45,
+                    pointRadius: 7,
+                    pointBackgroundColor: '#00ff88',
+                    pointBorderColor: '#0a0e27',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 9,
+                    pointHoverBackgroundColor: '#00ffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(0, 255, 136, 0.08)', lineWidth: 1 },
+                        ticks: { color: '#cbd5e1', font: { family: "'IBM Plex Mono', monospace" } },
+                        max: 160
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#cbd5e1', font: { weight: '600' } }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            padding: 15,
+                            font: { weight: '600', size: 12 },
+                            color: '#cbd5e1'
+                        }
+                    },
+                    tooltip: globalTooltip
+                }
+            }
+        });
+    </script>
+</body>
+</html>
